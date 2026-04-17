@@ -1,97 +1,150 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# ✅ To-Do List App
 
-# Getting Started
+A clean and simple To-Do List mobile application built with **React Native CLI**. Manage your tasks effortlessly — add, edit, delete, and mark them as complete.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## 📱 Screens
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+### 🏠 Home Screen
+- Displays all tasks in a scrollable list
+- Each task has:
+  - A **checkbox** to mark it as complete/incomplete
+  - An **Edit** button to modify the task
+  - A **Delete** button to remove the task
+- A **"New Task"** button to navigate to the Add Task screen
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### ➕ Add Task / ✏️ Edit Task Screen
+- Doubles as both the **Add Task** and **Edit Task** screen
+- The screen title and button label update dynamically based on context:
+  - **Adding** a new task → titled *"Add Task"*
+  - **Editing** an existing task → titled *"Edit Task"* with the task's current content pre-filled
+- Navigated to via React Navigation
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| React Native CLI | Core framework |
+| React Navigation | Screen navigation |
+| JavaScript | App logic and UI |
+
+---
+
+## 🚀 Getting Started
+
+> **Prerequisites:** Make sure you have completed the [React Native Environment Setup](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+
+### Step 1: Install Dependencies
 
 ```sh
-# Using npm
-npm start
+npm install
+# OR
+yarn install
+```
 
-# OR using Yarn
+### Step 2: Start Metro
+
+Start the Metro bundler from the root of the project:
+
+```sh
+npm start
+# OR
 yarn start
 ```
 
-## Step 2: Build and run your app
+### Step 3: Run the App
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+Open a **new terminal** and run the app on your target platform:
 
-### Android
+#### Android
 
 ```sh
-# Using npm
 npm run android
-
-# OR using Yarn
+# OR
 yarn android
 ```
 
-### iOS
+#### iOS
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+Install CocoaPods dependencies (required on first clone or after updating native deps):
 
 ```sh
-bundle install
+bundle install          # Only needed once, to install CocoaPods itself
+bundle exec pod install # Run this every time native dependencies change
 ```
 
-Then, and every time you update your native dependencies, run:
+Then launch the app:
 
 ```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
 npm run ios
-
-# OR using Yarn
+# OR
 yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+> If set up correctly, the app will launch on your Android Emulator, iOS Simulator, or connected physical device. You can also run it directly from **Android Studio** or **Xcode**.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+---
 
-## Step 3: Modify your app
+## 🗂️ Project Structure
 
-Now that you have successfully run the app, let's make changes!
+```
+TodoApp/
+├── android/              # Android native project
+├── ios/                  # iOS native project
+├── src/
+│   ├── screens/
+│   │   ├── HomeScreen.jsx        # Task list with checkbox, edit & delete
+│   │   └── AddEditTaskScreen.jsx # Add new / edit existing task
+│   └── navigation/
+│       └── AppNavigator.js       # React Navigation stack setup
+├── App.js                # App entry point
+└── package.json
+```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+> The folder structure above is a suggested convention. Adjust paths to match your actual project layout.
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+---
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+## 🔄 Navigation
 
-## Congratulations! :tada:
+This app uses **React Navigation** (Stack Navigator) to move between screens:
 
-You've successfully run and modified your React Native App. :partying_face:
+- `HomeScreen` → `AddEditTaskScreen` (when adding or editing a task)
+- `AddEditTaskScreen` → `HomeScreen` (on save or cancel)
 
-### Now what?
+Navigation params are used to pass the existing task data when editing, allowing the `AddEditTaskScreen` to distinguish between add and edit modes.
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+---
 
-# Troubleshooting
+## ✏️ Modifying the App
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+Open any screen file in your editor and save — changes will reflect instantly via **Fast Refresh**.
 
-# Learn More
+To force a full reload and reset app state:
 
-To learn more about React Native, take a look at the following resources:
+- **Android:** Press <kbd>R</kbd> twice, or open the Dev Menu with <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS) and select **"Reload"**
+- **iOS:** Press <kbd>R</kbd> in the iOS Simulator
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+---
+
+## 🐛 Troubleshooting
+
+If you run into issues, check the official [React Native Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+
+Common fixes:
+- **Metro cache issues:** Run `npm start -- --reset-cache`
+- **Android build issues:** Run `cd android && ./gradlew clean`
+- **iOS build issues:** Delete `Pods/` and re-run `bundle exec pod install`
+
+---
+
+## 📚 Learn More
+
+- [React Native Docs](https://reactnative.dev/docs/getting-started)
+- [React Navigation Docs](https://reactnavigation.org/docs/getting-started)
+- [React Native CLI](https://github.com/react-native-community/cli)
+- [React Native Blog](https://reactnative.dev/blog)
+- [`@facebook/react-native` on GitHub](https://github.com/facebook/react-native)
