@@ -5,23 +5,7 @@ import styles from '../styles/cardstyle';
 import { Button } from '@rneui/themed';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 
-interface AddNewToDoProps {
-  addtask: (
-    task: string,
-    description: string,
-    dueDate: string,
-    taskId?: number
-  ) => void;
-  task?: string;
-  description?: string;
-  dueDate?: string;
-  taskId?: number;
-  editMode?: boolean;
-  route?: any;
-  navigation?: any;
-}
-
-const Addeditlist: React.FC<AddNewToDoProps> = ({
+const Addeditlist = ({
   addtask,
   route,
   navigation,
@@ -31,7 +15,7 @@ const Addeditlist: React.FC<AddNewToDoProps> = ({
   const [dueDate, setDueDate] = useState('');
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [editMode, setEditMode] = useState(false);
-  const [taskId, setTaskId] = useState<number | null>(null);
+  const [taskId, setTaskId] = useState(null);
 
   useEffect(() => {
     if (route?.params?.editMode) {
@@ -48,7 +32,7 @@ const Addeditlist: React.FC<AddNewToDoProps> = ({
     navigation.popToTop();
   };
 
-  const onChangeDate = (event: any, selectedDate?: Date) => {
+  const onChangeDate = (event, selectedDate) => {
     setShowDatePicker(false);
     if (selectedDate) {
       const formattedDate = selectedDate.toISOString().split('T')[0];

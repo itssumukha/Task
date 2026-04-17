@@ -2,11 +2,7 @@ import React, { useState } from 'react';
 import { CheckBox } from 'react-native-elements';
 import styles from '../styles/cardstyle';
 
-interface CheckboxProps {
-  onPress: () => void;
-}
-
-const CheckboxComponent: React.FC<CheckboxProps> = ({ onPress }) => {
+const CheckboxComponent = ({ onPress }) => {
   const [checked, setChecked] = useState(false);
 
   const handlePress = () => {

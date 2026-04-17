@@ -1,21 +1,18 @@
 import React from 'react';
-import { View, Text,FlatList } from 'react-native';
+import { View, Text, FlatList } from 'react-native';
 import CheckboxComponent from '../reactnativeelements/Checkboxx';
 import { Card } from '@rneui/themed';
 import styles from '../styles/cardstyle';
 import { Button } from '@rneui/themed';
 
-interface ToDoListProps {
-  tasks: { id: number; task: string; description: string; dueDate: string }[];
-  deletetask: (id: number) => void;
-  editTask: (task: string, description: string, dueDate: string, id: number) => void;
-}
-
-const ToDoList: React.FC<ToDoListProps> = ({ tasks, deletetask, editTask }) => {
+const ToDoList = ({ tasks, deletetask, editTask }) => {
   return (
     <View >
+      if(tasks.length === 0){
+        <Text style={styles.text}>No Pending Tasks.Add a new task to get started.</Text>
+      }
       <FlatList
-      scrollEnabled={true}
+        scrollEnabled={true}
         data={tasks}
         keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => (
