@@ -8,9 +8,9 @@ import { ScrollView, Text } from 'react-native-gesture-handler';
 
 function HomeScreen() {
   const navigation = useNavigation();
-  const [tasks, setTasks] = useState<any[]>([]);
+  const [tasks, setTasks] = useState([]);
 
-  const addtask = (task: string, description: string, dueDate: string, taskId?: number) => {
+  const addtask = (task, description, dueDate, taskId) => {
     if (taskId !== undefined) {
       setTasks((prevTasks) =>
         prevTasks.map((t) =>
@@ -22,11 +22,11 @@ function HomeScreen() {
     }
   };
 
-  const deletetask = (id: number) => {
+  const deletetask = (id) => {
     setTasks(tasks.filter((task) => task.id !== id));
   };
 
-  const editTask = (task: string, description: string, dueDate: string, id: number) => {
+  const editTask = (task, description, dueDate, id) => {
     navigation.navigate('Newtask', { task, description, dueDate, id, addtask, editMode: true });
   };
 
